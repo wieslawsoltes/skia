@@ -3248,6 +3248,19 @@ if (skia_enable_tools) {
   }
 
   if (skia_enable_tools_that_might_need_ganesh) {
+    test_app("motionmark_native") {
+      sources = [ "example/MotionMarkNative.cpp" ]
+      deps = [
+        ":sk_app",
+        ":skia",
+      ]
+    }
+
+    skia_shared_library("motionmark_ffi") {
+      sources = [ "example/MotionMarkFFI.cpp" ]
+      deps = [ ":skia" ]
+    }
+
     if (skia_use_vulkan) {
       test_app("VulkanBasic") {
         # Bots and even devs may not have Vulkan headers, so put
